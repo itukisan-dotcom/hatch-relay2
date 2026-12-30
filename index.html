@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Opening…</title>
+<style>body{font-family:-apple-system,sans-serif;display:grid;place-items:center;min-height:100vh;margin:0;color:#555}</style>
+</head>
+<body>
+<p>開いています…</p>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  var t = q.get('t') || '';
+  var s = q.get('s') || '';
+  var target = '';
+  if (/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(t)) {
+    target = 'hatch://thread/' + t;
+  } else if (/^[a-z0-9][a-z0-9-]*$/.test(s)) {
+    target = 'hatch://s/' + s;
+  }
+  if (!target) { document.body.innerHTML = '<p>リンクが正しくありません。</p>'; return; }
+  setTimeout(function () { location.href = target; }, 600);
+})();
+</script>
+</body>
+</html>

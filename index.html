@@ -4,10 +4,39 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Opening…</title>
-<style>body{font-family:-apple-system,sans-serif;display:grid;place-items:center;min-height:100vh;margin:0;color:#555}</style>
+<style>
+  :root { color-scheme: light dark; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif;
+    display: grid;
+    place-items: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 24px;
+    box-sizing: border-box;
+    text-align: center;
+  }
+  main { max-width: 320px; }
+  p { line-height: 1.6; }
+  #open {
+    display: none;
+    margin-top: 20px;
+    padding: 16px 28px;
+    border-radius: 999px;
+    background: #2563eb;
+    color: #fff;
+    font-size: 18px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  #open:active { opacity: .8; }
+</style>
 </head>
 <body>
-<p>開いています…</p>
+<main>
+  <p id="status">開いています…</p>
+  <a id="open" href="#">Museで開く</a>
+</main>
 <script>
 (function () {
   var q = new URLSearchParams(location.search);
@@ -19,8 +48,23 @@
   } else if (/^[a-z0-9][a-z0-9-]*$/.test(s)) {
     target = 'hatch://s/' + s;
   }
-  if (!target) { document.body.innerHTML = '<p>リンクが正しくありません。</p>'; return; }
+  var status = document.getElementById('status');
+  var open = document.getElementById('open');
+  if (!target) {
+    status.textContent = 'リンクが正しくありません。';
+    return;
+  }
+  // 自動遷移がアプリ内ブラウザに止められた場合でも、タップ（ユーザー操作）
+  // から同じ宛先を開けるよう、リンクを最初から表示しておく。
+  open.href = target;
+  open.style.display = 'inline-block';
+  open.addEventListener('click', function () {
+    status.textContent = '開いています…';
+  });
   setTimeout(function () { location.href = target; }, 600);
+  setTimeout(function () {
+    status.textContent = '自動で開かない場合は、下のボタンをタップしてください。';
+  }, 2500);
 })();
 </script>
 </body>
